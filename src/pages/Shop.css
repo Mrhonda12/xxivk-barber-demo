@@ -1,0 +1,118 @@
+.shop-trust {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-alt);
+}
+.shop-trust__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2.4rem;
+  padding-block: 1.1rem;
+}
+.shop-trust__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.shop-trust__item svg {
+  color: var(--gold);
+}
+
+.shop-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.4rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+.shop-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.shop-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--r-pill);
+  padding: 0.55rem 1.1rem;
+  transition: all var(--t-fast);
+}
+.shop-filter:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.shop-filter.is-on {
+  background: var(--gold-gradient);
+  color: var(--black);
+  border-color: transparent;
+}
+.shop-filter--wish.is-on {
+  background: linear-gradient(135deg, #e9657a, #c4533a);
+  color: #fff;
+}
+.shop-filter__count {
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  font-size: 0.64rem;
+  border-radius: var(--r-pill);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 2vw, 1.6rem);
+}
+
+.shop-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.6rem;
+  padding: 4rem 1rem;
+  color: var(--muted);
+}
+.shop-empty svg {
+  color: var(--gold);
+  opacity: 0.7;
+  margin-bottom: 0.5rem;
+}
+.shop-empty h3 {
+  font-size: 1.4rem;
+}
+.shop-empty .btn {
+  margin-top: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .shop-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .shop-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 460px) {
+  .shop-grid {
+    grid-template-columns: 1fr;
+  }
+}

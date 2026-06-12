@@ -1,0 +1,108 @@
+.about-story__grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.about-story__img {
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-md);
+}
+.about-story__copy h2 {
+  margin: 0.6rem 0 1.4rem;
+}
+.about-story__copy p {
+  margin-bottom: 1.1rem;
+}
+.about-story__copy strong {
+  font-weight: 700;
+}
+
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+.about-value {
+  padding: 2rem 1.6rem;
+  text-align: center;
+}
+.about-value__icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 1.2rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--gold);
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.14), rgba(212, 175, 55, 0.02));
+  border: 1px solid var(--line);
+}
+.about-value h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.about-value p {
+  font-size: 0.86rem;
+}
+
+.about-team {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1rem, 2vw, 1.6rem);
+}
+.team-card {
+  background: var(--surface);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-md);
+  overflow: hidden;
+  transition: transform var(--t), border-color var(--t);
+}
+.team-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--line);
+}
+.team-card__img {
+  border-radius: 0;
+}
+.team-card__body {
+  padding: 1.2rem 1.3rem 1.4rem;
+}
+.team-card__body h3 {
+  font-size: 1.2rem;
+}
+.team-card__role {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0.35rem 0 0.9rem;
+}
+.team-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+@media (max-width: 900px) {
+  .about-story__grid {
+    grid-template-columns: 1fr;
+  }
+  .about-story__media {
+    max-width: 460px;
+  }
+  .about-values,
+  .about-team {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .about-values,
+  .about-team {
+    grid-template-columns: 1fr;
+  }
+}

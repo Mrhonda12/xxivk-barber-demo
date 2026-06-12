@@ -1,0 +1,25 @@
+.sec-head {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: clamp(2.2rem, 4vw, 3.4rem);
+}
+.sec-head--center {
+  align-items: center;
+  text-align: center;
+}
+.sec-head--left {
+  align-items: flex-start;
+  text-align: left;
+}
+.sec-head__title {
+  max-width: 18ch;
+}
+.sec-head--left .sec-head__title {
+  max-width: 22ch;
+}
+.sec-head__sub {
+  margin-top: 1.1rem;
+}
+.sec-head--center .sec-head__sub {
+  margin-inline: auto;
+}

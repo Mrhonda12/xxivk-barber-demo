@@ -1,0 +1,209 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  transition: background var(--t), box-shadow var(--t), backdrop-filter var(--t);
+}
+.nav--solid {
+  background: rgba(8, 8, 9, 0.86);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 1px 0 var(--line), 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* ---- Top bar ---- */
+.nav__topbar {
+  background: var(--black);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.74rem;
+}
+.nav__topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+}
+.nav__top-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  transition: color var(--t-fast);
+}
+.nav__top-link:hover {
+  color: var(--gold);
+}
+.nav__promo {
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+}
+
+/* ---- Main bar ---- */
+.nav__bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 76px;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.1rem, 2.4vw, 2.4rem);
+  margin-left: auto;
+}
+.nav__link {
+  position: relative;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cream);
+  padding: 0.4rem 0;
+  transition: color var(--t-fast);
+}
+.nav__link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: var(--gold-gradient);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--t);
+}
+.nav__link:hover,
+.nav__link.is-active {
+  color: var(--gold);
+}
+.nav__link:hover::after,
+.nav__link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* ---- Actions ---- */
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.nav__icon-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--cream);
+  border-radius: 50%;
+  transition: color var(--t-fast), background var(--t-fast);
+}
+.nav__icon-btn:hover {
+  color: var(--gold);
+  background: rgba(212, 175, 55, 0.08);
+}
+.nav__badge {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  display: grid;
+  place-items: center;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: #1a1206;
+  background: var(--gold-gradient);
+  border-radius: var(--r-pill);
+  border: 2px solid var(--bg);
+}
+.nav__book {
+  margin-left: 0.6rem;
+}
+.nav__burger {
+  display: none;
+  color: var(--cream);
+  width: 44px;
+  height: 44px;
+  place-items: center;
+}
+
+/* ---- Mobile overlay ---- */
+.nav__mobile {
+  position: fixed;
+  inset: 0;
+  top: 76px;
+  background: rgba(8, 8, 9, 0.98);
+  backdrop-filter: blur(8px);
+  padding: 2rem clamp(1.4rem, 6vw, 3rem) 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  overflow-y: auto;
+}
+.nav__mobile-links {
+  display: flex;
+  flex-direction: column;
+}
+.nav__mobile-link {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  color: var(--white);
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line-soft);
+  transition: color var(--t-fast), padding-left var(--t);
+}
+.nav__mobile-link:hover,
+.nav__mobile-link.is-active {
+  color: var(--gold);
+  padding-left: 0.5rem;
+}
+.nav__mobile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: auto;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+}
+.nav__mobile-info a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.nav__mobile-info a:hover {
+  color: var(--gold);
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+  .nav__links {
+    display: none;
+  }
+  .nav__burger {
+    display: grid;
+  }
+}
+@media (max-width: 768px) {
+  .nav__topbar {
+    display: none;
+  }
+  .nav__book span,
+  .nav__book {
+    /* keep button but compact */
+  }
+}
+@media (max-width: 480px) {
+  .nav__book {
+    display: none;
+  }
+}

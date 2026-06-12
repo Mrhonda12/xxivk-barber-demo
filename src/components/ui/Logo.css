@@ -1,0 +1,52 @@
+.logo {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1;
+  gap: 0.28rem;
+}
+
+.logo__mark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: baseline;
+}
+.logo__rom {
+  color: var(--white);
+  transition: color var(--t);
+}
+.logo__k {
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 1.15em;
+  margin-left: 0.04em;
+}
+.logo:hover .logo__rom {
+  color: var(--gold-soft);
+}
+
+.logo__sub {
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding-left: 0.12em;
+}
+
+.logo--stacked {
+  align-items: center;
+  text-align: center;
+}
+.logo--stacked .logo__mark {
+  font-size: 2.4rem;
+}
+.logo--stacked .logo__sub {
+  font-size: 0.66rem;
+  margin-top: 0.2rem;
+}

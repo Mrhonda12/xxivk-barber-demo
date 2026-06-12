@@ -1,0 +1,68 @@
+.locmap {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: clamp(1.2rem, 2.4vw, 2rem);
+  align-items: stretch;
+}
+.locmap__map {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  min-height: 420px;
+}
+.locmap__map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  border: 0;
+  filter: grayscale(1) invert(0.9) contrast(0.9) hue-rotate(180deg);
+}
+.locmap__info {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.8rem;
+  background: linear-gradient(160deg, #141206, #0c0c0c);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.locmap__info h3 {
+  font-size: 1.4rem;
+  margin-bottom: 1.4rem;
+}
+.locmap__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  flex: 1;
+}
+.locmap__list li {
+  display: flex;
+  gap: 0.9rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.locmap__list svg {
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.locmap__list a:hover {
+  color: var(--gold);
+}
+.locmap__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 1.8rem;
+}
+
+@media (max-width: 880px) {
+  .locmap {
+    grid-template-columns: 1fr;
+  }
+  .locmap__map,
+  .locmap__map iframe {
+    min-height: 340px;
+  }
+}

@@ -1,0 +1,121 @@
+.reviews__layout {
+  display: grid;
+  grid-template-columns: 0.85fr 2fr;
+  gap: clamp(1.4rem, 3vw, 2.2rem);
+  align-items: stretch;
+}
+
+.reviews__summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.6rem;
+  padding: 2.4rem 1.6rem;
+  background: linear-gradient(160deg, #141206, #0c0c0c);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.reviews__g {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.reviews__g-mark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--black);
+  background: var(--gold-gradient);
+}
+.reviews__score {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.reviews__summary p {
+  font-size: 0.86rem;
+}
+.reviews__summary p strong {
+  color: var(--gold);
+}
+.reviews__summary .btn {
+  margin-top: 0.8rem;
+}
+
+.reviews__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1rem, 2vw, 1.4rem);
+}
+.review {
+  position: relative;
+  padding: 1.8rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  overflow: hidden;
+}
+.review__quote {
+  color: var(--gold);
+  opacity: 0.28;
+}
+.review__text {
+  color: var(--cream);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  flex: 1;
+}
+.review__author {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line-soft);
+}
+.review__avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--black);
+  background: var(--gold-gradient);
+}
+.review__author strong {
+  display: block;
+  color: var(--white);
+  font-size: 0.92rem;
+}
+.review__author em {
+  font-style: normal;
+  font-size: 0.76rem;
+  color: var(--muted-2);
+}
+
+@media (max-width: 880px) {
+  .reviews__layout {
+    grid-template-columns: 1fr;
+  }
+  .reviews__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 560px) {
+  .reviews__grid {
+    grid-template-columns: 1fr;
+  }
+}

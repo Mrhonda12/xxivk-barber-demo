@@ -1,0 +1,36 @@
+.cta-band {
+  position: relative;
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+  background:
+    linear-gradient(160deg, #15110a 0%, #0a0a0a 70%);
+  border-block: 1px solid var(--line);
+  overflow: hidden;
+  isolation: isolate;
+}
+.cta-band__glow {
+  width: 560px;
+  height: 560px;
+  top: -220px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+}
+.cta-band__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.cta-band__title {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  margin-bottom: 0.8rem;
+}
+.cta-band__sub {
+  margin-bottom: 2rem;
+}
+.cta-band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}

@@ -1,0 +1,54 @@
+.phero {
+  position: relative;
+  padding-top: clamp(150px, 20vh, 230px);
+  padding-bottom: clamp(3rem, 7vw, 5rem);
+  overflow: hidden;
+  isolation: isolate;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+.phero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(150deg, #121009, #0a0a0a 60%);
+}
+.phero__bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+  object-position: center 30%;
+}
+.phero__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(80% 120% at 50% -10%, transparent, rgba(8, 8, 9, 0.55)),
+    linear-gradient(0deg, var(--bg), transparent 65%);
+}
+.phero__glow {
+  width: 480px;
+  height: 480px;
+  top: -200px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+  opacity: 0.35;
+}
+.phero__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.phero__title {
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  line-height: 1.05;
+}
+.phero__sub {
+  margin-top: 1.2rem;
+  max-width: 58ch;
+}

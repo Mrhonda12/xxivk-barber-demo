@@ -1,0 +1,68 @@
+.smart-img {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background: var(--surface-2);
+  border-radius: inherit;
+}
+
+.smart-img__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.7s var(--ease), transform 1.2s var(--ease);
+}
+.smart-img__img.is-loaded {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.smart-img__ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  text-align: center;
+  padding: 1.2rem;
+  background:
+    radial-gradient(130% 120% at 50% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 62%),
+    linear-gradient(160deg, #181818, #0b0b0b);
+}
+.smart-img__ph::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  border-radius: calc(var(--r-md) - 4px);
+}
+.smart-img__mark {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
+  line-height: 1;
+  background: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.smart-img__mark i {
+  font-style: normal;
+  font-size: 0.7em;
+}
+.smart-img__label {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  max-width: 80%;
+}

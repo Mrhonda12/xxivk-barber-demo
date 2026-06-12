@@ -1,0 +1,124 @@
+.fserv__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.2rem, 2.4vw, 1.8rem);
+}
+.fserv {
+  position: relative;
+  padding: 2rem 1.8rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+}
+.fserv::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 80% at 100% 0%, rgba(212, 175, 55, 0.08), transparent 60%);
+  opacity: 0;
+  transition: opacity var(--t);
+}
+.fserv:hover::before {
+  opacity: 1;
+}
+.fserv__icon {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-md);
+  color: var(--gold);
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.14), rgba(212, 175, 55, 0.02));
+  border: 1px solid var(--line);
+  margin-bottom: 1.3rem;
+  transition: transform var(--t);
+}
+.fserv:hover .fserv__icon {
+  transform: translateY(-4px) rotate(-4deg);
+}
+.fserv__cat {
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  margin-bottom: 0.4rem;
+}
+.fserv__name {
+  font-size: 1.3rem;
+  margin-bottom: 0.6rem;
+}
+.fserv__desc {
+  font-size: 0.9rem;
+  margin-bottom: 1.4rem;
+  flex: 1;
+}
+.fserv__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line-soft);
+}
+.fserv__price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+}
+.fserv__price em {
+  font-style: normal;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.fserv__price .gold-text {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.fserv__time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.fserv__link {
+  position: absolute;
+  top: 1.6rem;
+  right: 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity var(--t), transform var(--t), color var(--t);
+}
+.fserv:hover .fserv__link {
+  opacity: 1;
+  transform: translateY(0);
+  color: var(--gold);
+}
+.fserv__all {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+@media (max-width: 980px) {
+  .fserv__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .fserv__grid {
+    grid-template-columns: 1fr;
+  }
+}
